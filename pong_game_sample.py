@@ -26,8 +26,8 @@ pad2_h = 20
 # ボールの位置と速さ
 ball_x = 80
 ball_y = 60
-vx = random.choice([-4,-3,-2,-1,1,2,3,4])
-vy = random.choice([-4,-3,-2,-1,1,2,3,4])
+vx = random.choice([-4,-3,3,4])
+vy = random.choice([-4,-3,3,4])
 
 def update():
     global pad_y, pad2_y, ball_x, ball_y, vx, vy, score1, score2, gameend
