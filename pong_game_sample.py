@@ -1,7 +1,6 @@
 import pyxel
 import random
 
-
 gameend = False
 
 # スコア
@@ -33,7 +32,7 @@ vy = random.choice([-4,-3,-2,-1,1,2,3,4])
 def update():
     global pad_y, pad2_y, ball_x, ball_y, vx, vy, score1, score2, gameend
 
-    # --- パドル1の操作 ---
+    # --- パドルの操作 ---
     if pyxel.btn(pyxel.KEY_UP):
         pad_y -= 2
     if pyxel.btn(pyxel.KEY_DOWN):
@@ -44,8 +43,9 @@ def update():
     if pyxel.btn(pyxel.KEY_S):
         pad2_y += 2
     # --- ボールの移動 ---
-    ball_x += vx
-    ball_y += vy
+    if not gameend:
+        ball_x += vx
+        ball_y += vy
 
     # --- 壁との反射 ---
     if ball_y < 0 or ball_y > W - 3:
@@ -68,12 +68,12 @@ def update():
     # --- パドル1との当たり判定 ---    
     if ((pad_x - 3 <= ball_x and ball_x <= pad_x) and
         (pad_y <= ball_y and ball_y <= pad_y + pad_h)):
-        vx = -vx
+        vx = -vx - 0.2
 
     # ---　パドル2との当たり判定　---
     if ((pad2_x <= ball_x and ball_x <= pad2_x + 3)and
         (pad2_y <= ball_y and ball_y <= pad2_y + pad2_h)):
-        vx = -vx
+        vx = -vx + 0.2
     
     # --- 下に落ちたらリセット ---
     if ball_x > W:
@@ -95,7 +95,6 @@ def update():
     if score1 == 5 or score2 == 5:
         gameend = True
 
-
 def draw():
     pyxel.cls(0)
 
@@ -113,9 +112,9 @@ def draw():
     #ゲーム終了画面
     if gameend:
         if score1 < score2:
-            pyxel.text(100, 50, "player1 WIN", 7)
+            pyxel.text(60, 50, "player2 WIN", 7)
         if score1 > score2:
-            pyxel.text(100, 50, "player2 WIN", 7)
+            pyxel.text(60, 50, "player1 WIN", 7)
 
 
 
