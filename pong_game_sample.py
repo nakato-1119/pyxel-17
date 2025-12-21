@@ -68,12 +68,12 @@ def update():
     # --- パドル1との当たり判定 ---    
     if ((pad_x - 3 <= ball_x and ball_x <= pad_x) and
         (pad_y <= ball_y and ball_y <= pad_y + pad_h)):
-        vx = -vx - 0.2
+        vx = -vx
 
     # ---　パドル2との当たり判定　---
     if ((pad2_x <= ball_x and ball_x <= pad2_x + 3)and
         (pad2_y <= ball_y and ball_y <= pad2_y + pad2_h)):
-        vx = -vx + 0.2
+        vx = -vx
     
     # --- 下に落ちたらリセット ---
     if ball_x > W:
