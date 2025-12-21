@@ -1,6 +1,9 @@
 import pyxel
 import random
 
+
+gameend = False
+
 # スコア
 score1 = 0
 score2 = 0
@@ -22,13 +25,13 @@ pad2_w = 5
 pad2_h = 20
 
 # ボールの位置と速さ
-ball
+ball_x = 80
 ball_y = 60
 vx = random.choice([-1,1,2])
 vy = random.choice([-1,1,2])
 
 def update():
-    global pad_y, pad2_y, ball_x, ball_y, vx, vy, score1, score2
+    global pad_y, pad2_y, ball_x, ball_y, vx, vy, score1, score2, gameend
 
     # --- パドル1の操作 ---
     if pyxel.btn(pyxel.KEY_UP):
@@ -51,7 +54,17 @@ def update():
         vy = -vy
     if ball_x < 0:
         vx = -vx
-
+    if pad_x > W - 3:
+        vy = -vy
+    if pad_y < 0:
+        pad_y = 0
+    if pad_y > H - pad_h:
+        pad_y = H - pad_h
+    if pad2_y < 0:
+        pad2_y = 0
+    if pad2_y > H - pad2_h:
+        pad2_y = H - pad2_h
+    
     # --- パドル1との当たり判定 ---    
     if ((pad_x - 3 <= ball_x and ball_x <= pad_x) and
         (pad_y <= ball_y and ball_y <= pad_y + pad_h)):
@@ -79,6 +92,11 @@ def update():
         vy = random.choice([-1,1,2])
         score2 += 1
 
+    if score1 == 10 or score2 == 10:
+        gameend = True
+        pyxel.quit()
+
+
 def draw():
     pyxel.cls(0)
 
@@ -92,6 +110,14 @@ def draw():
 
     # スコア表示
     pyxel.text(70, 5, str(score1) + " : " + str(score2), 7)
+
+    #ゲーム終了画面
+    if gameend:
+        if score1 < score2:
+            pyxel.text(100, 50, "player1 WIN", 7)
+        if score1 > score2:
+            pyxel.text(100, 50, "player2 WIN", 7)
+
 
 
 pyxel.init(W, H, title="PONG Sample")
